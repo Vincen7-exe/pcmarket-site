@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "site.pcmarket.app",
+      "sha256_cert_fingerprints": [
+        "1B:F0:C9:4D:9B:CB:17:B1:1D:5E:7E:53:B5:44:B0:C6:FE:DE:B3:B5:F4:B6:86:CF:2F:4E:8C:5B:04:32:23:EF"
+      ]
+    }
+  }
+]

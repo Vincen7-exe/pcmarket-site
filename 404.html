@@ -8,7 +8,57 @@
 <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="192x192" href="/assets/favicon.png">
 <link rel="stylesheet" href="/styles.css">
-<style>.nf{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 20px;gap:14px}.nf h1{font-size:64px;margin:0}.nf p{opacity:.8;margin:0}.nf .links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}.nf .links a{padding:8px 14px;border:1px solid rgba(137,180,250,.35);border-radius:10px;text-decoration:none}</style>
+<style>.nf{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 20px;gap:14px}.nf h1{font-size:64px;margin:0}.nf p{opacity:.8;margin:0}.nf .links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}.nf .links a{padding:8px 14px;border:1px solid rgba(137,180,250,.35);border-radius:10px;text-decoration:none}
+.dl-wrap{min-height:64vh;display:flex;align-items:center;justify-content:center;padding:48px 16px;background:radial-gradient(700px 380px at 50% 0%,rgba(137,180,250,.14),transparent 65%),#0D1015}
+.dl-card{width:min(520px,100%);background:#141922;border:1px solid #273241;border-radius:22px;padding:34px 26px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.dl-card img.dl-icon{width:84px;height:84px;border-radius:20px;margin:0 auto 18px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.dl-eyebrow{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(137,180,250,.12);border:1px solid rgba(137,180,250,.35);color:#89B4FA;font-size:.85rem;font-weight:600;margin-bottom:14px}
+.dl-card h1{margin:0 0 10px;font-size:clamp(1.6rem,5vw,2.1rem)}
+.dl-card h1 em{font-style:normal;color:#89B4FA}
+.dl-card p{color:#C5D1DD;margin:0 auto 18px;max-width:44ch}
+.dl-id{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85rem;color:#9AABBC;background:#0D1015;border:1px solid #273241;border-radius:8px;padding:4px 10px;margin:0 0 20px;word-break:break-all}
+.dl-actions{display:flex;flex-direction:column;gap:10px}
+.dl-actions .btn{width:100%}
+.dl-open{background:#89B4FA !important;color:#0D1015 !important;box-shadow:0 8px 24px rgba(137,180,250,.25)}
+.dl-open:hover{background:#A6C6FB !important}
+.dl-sep{display:flex;align-items:center;gap:12px;color:#9AABBC;font-size:.85rem;margin:18px 0 12px}
+.dl-sep::before,.dl-sep::after{content:"";flex:1;height:1px;background:#273241}
+.dl-row{display:flex;flex-wrap:wrap;gap:10px}
+.dl-row .btn{flex:1 1 160px}
+.dl-note{font-size:.86rem;color:#9AABBC;margin:18px 0 0}
+.dl-home{display:inline-block;margin-top:16px;color:#89B4FA}
+</style>
+<script>
+/* /ilan/<id> deep-link fallback: GitHub Pages serves this 404 page for /ilan/<id>. */
+(function(){
+  if(!/^\/ilan\//.test(window.location.pathname)) return;
+  document.documentElement.className+=" dl-mode";
+  document.title="PCMarket İlanı";
+  
+(function(){
+  var APK="https://github.com/Vincen7-exe/pcmarket-site/releases/download/v1.0.1/PCMarket-v1.0.1.apk", IPA="https://github.com/Vincen7-exe/pcmarket-site/releases/download/v1.0.1/PCMarket-v1.0.1.ipa";
+  function clean(v){ if(!v) return ""; v=String(v).trim(); return /^[A-Za-z0-9_-]{1,64}$/.test(v) ? v : ""; }
+  function getId(){
+    var q=new URLSearchParams(window.location.search);
+    var id=clean(q.get("id"));
+    if(id) return id;
+    var m=window.location.pathname.match(/^\/ilan\/([^\/?#]+)\/?$/);
+    if(m){ try{ return clean(decodeURIComponent(m[1])); }catch(e){ return clean(m[1]); } }
+    return "";
+  }
+  var id=getId();
+  var appUrl = id ? "pcmarket://listing/"+encodeURIComponent(id) : "pcmarket://";
+  var isAndroid=/Android/i.test(navigator.userAgent||"");
+  var openUrl = appUrl;
+  if(isAndroid){
+    openUrl = id
+      ? "intent://listing/"+encodeURIComponent(id)+"#Intent;scheme=pcmarket;package=site.pcmarket.app;S.browser_fallback_url="+encodeURIComponent("https://pcmarket.site/ilan/?id="+encodeURIComponent(id))+";end"
+      : "intent://#Intent;scheme=pcmarket;package=site.pcmarket.app;end";
+  }
+  window.PCMarketDeepLink={id:id, appUrl:appUrl, openUrl:openUrl, APK:APK, IPA:IPA};
+})();
+})();
+</script>
 </head>
 <body>
 <header class="site-header">
@@ -16,7 +66,7 @@
     <a class="brand" href="/" aria-label="PCMarket ana sayfa"><img class="brand-logo" src="/assets/logo-wordmark.png" alt="PCMarket" width="367" height="66"></a>
   </div>
 </header>
-<main class="nf">
+<main class="nf" id="nf-main">
   <h1>404</h1>
   <p>Aradığınız sayfa bulunamadı ya da taşınmış olabilir.</p>
   <div class="links">
@@ -28,5 +78,28 @@
     <a href="/kunye/">Künye ve İletişim</a>
   </div>
 </main>
+<script>
+(function(){
+  if(!/^\/ilan\//.test(window.location.pathname)) return;
+  var main=document.getElementById("nf-main");
+  if(!main) return;
+  var tpl=document.createElement("div");
+  tpl.innerHTML="<main class=\"dl-wrap\">\n  <section class=\"dl-card\" aria-labelledby=\"dl-title\">\n    <img class=\"dl-icon\" src=\"/assets/app-icon.png\" alt=\"PCMarket uygulama simgesi\" width=\"84\" height=\"84\">\n    <span class=\"dl-eyebrow\">Paylaşılan ilan</span>\n    <h1 id=\"dl-title\">PCMarket <em>İlanı</em></h1>\n    <p id=\"dl-text\">Bu ilanı PCMarket uygulamasında açarak fotoğrafları, fiyatı ve satıcı bilgilerini görebilir, satıcıya mesaj gönderebilirsiniz.</p>\n    <div class=\"dl-id\" id=\"dl-id\" hidden></div>\n    <div class=\"dl-actions\">\n      <a class=\"btn dl-open\" id=\"dl-open\" href=\"pcmarket://\">Uygulamada Aç</a>\n    </div>\n    <div class=\"dl-sep\">Uygulama yüklü değilse</div>\n    <div class=\"dl-row\">\n      <a class=\"btn btn-ghost\" href=\"https://github.com/Vincen7-exe/pcmarket-site/releases/download/v1.0.1/PCMarket-v1.0.1.apk\" rel=\"noopener\">Android APK İndir (v1.0.1)</a>\n      <a class=\"btn btn-ghost\" href=\"https://github.com/Vincen7-exe/pcmarket-site/releases/download/v1.0.1/PCMarket-v1.0.1.ipa\" rel=\"noopener\">iOS IPA İndir (v1.0.1)</a>\n    </div>\n    <p class=\"dl-note\">Uygulamayı yükledikten sonra bu bağlantıyı tekrar açın; ilan doğrudan uygulamada görüntülenir.</p>\n    <a class=\"dl-home\" href=\"/\">Ana sayfaya dön</a>\n  </section>\n</main>";
+  var view=tpl.firstElementChild;
+  main.parentNode.replaceChild(view, main);
+  
+(function(){
+  var d=window.PCMarketDeepLink; if(!d) return;
+  var open=document.getElementById("dl-open");
+  if(open){ open.href=d.openUrl; }
+  var idEl=document.getElementById("dl-id");
+  if(d.id && idEl){ idEl.textContent="İlan no: "+d.id; idEl.hidden=false; }
+  if(!d.id){
+    var t=document.getElementById("dl-title"); if(t){ t.innerHTML="PCMarket <em>Uygulaması</em>"; }
+    var p=document.getElementById("dl-text"); if(p){ p.textContent="İlan bağlantısında ilan numarası bulunamadı. PCMarket uygulamasını açabilir veya aşağıdan indirebilirsiniz."; }
+  }
+})();
+})();
+</script>
 </body>
 </html>

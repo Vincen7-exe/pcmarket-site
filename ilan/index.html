@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PCMarket İlanı</title>
+<meta name="description" content="Paylaşılan PCMarket ilanını uygulamada açın veya PCMarket uygulamasını indirin.">
+<meta name="theme-color" content="#0D1015">
+<meta property="og:title" content="PCMarket İlanı">
+<meta property="og:description" content="Bu ilanı PCMarket uygulamasında açın.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://pcmarket.site/assets/app-icon.png">
+<meta property="og:locale" content="tr_TR">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<link rel="apple-touch-icon" sizes="192x192" href="/assets/favicon.png">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.dl-wrap{min-height:64vh;display:flex;align-items:center;justify-content:center;padding:48px 16px;background:radial-gradient(700px 380px at 50% 0%,rgba(137,180,250,.14),transparent 65%),#0D1015}
+.dl-card{width:min(520px,100%);background:#141922;border:1px solid #273241;border-radius:22px;padding:34px 26px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.dl-card img.dl-icon{width:84px;height:84px;border-radius:20px;margin:0 auto 18px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.dl-eyebrow{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(137,180,250,.12);border:1px solid rgba(137,180,250,.35);color:#89B4FA;font-size:.85rem;font-weight:600;margin-bottom:14px}
+.dl-card h1{margin:0 0 10px;font-size:clamp(1.6rem,5vw,2.1rem)}
+.dl-card h1 em{font-style:normal;color:#89B4FA}
+.dl-card p{color:#C5D1DD;margin:0 auto 18px;max-width:44ch}
+.dl-id{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85rem;color:#9AABBC;background:#0D1015;border:1px solid #273241;border-radius:8px;padding:4px 10px;margin:0 0 20px;word-break:break-all}
+.dl-actions{display:flex;flex-direction:column;gap:10px}
+.dl-actions .btn{width:100%}
+.dl-open{background:#89B4FA !important;color:#0D1015 !important;box-shadow:0 8px 24px rgba(137,180,250,.25)}
+.dl-open:hover{background:#A6C6FB !important}
+.dl-sep{display:flex;align-items:center;gap:12px;color:#9AABBC;font-size:.85rem;margin:18px 0 12px}
+.dl-sep::before,.dl-sep::after{content:"";flex:1;height:1px;background:#273241}
+.dl-row{display:flex;flex-wrap:wrap;gap:10px}
+.dl-row .btn{flex:1 1 160px}
+.dl-note{font-size:.86rem;color:#9AABBC;margin:18px 0 0}
+.dl-home{display:inline-block;margin-top:16px;color:#89B4FA}
+</style>
+<script>
+(function(){
+  var APK="https://github.com/Vincen7-exe/pcmarket-site/releases/download/v1.0.1/PCMarket-v1.0.1.apk", IPA="https://github.com/Vincen7-exe/pcmarket-site/releases/download/v1.0.1/PCMarket-v1.0.1.ipa";
+  function clean(v){ if(!v) return ""; v=String(v).trim(); return /^[A-Za-z0-9_-]{1,64}$/.test(v) ? v : ""; }
+  function getId(){
+    var q=new URLSearchParams(window.location.search);
+    var id=clean(q.get("id"));
+    if(id) return id;
+    var m=window.location.pathname.match(/^\/ilan\/([^\/?#]+)\/?$/);
+    if(m){ try{ return clean(decodeURIComponent(m[1])); }catch(e){ return clean(m[1]); } }
+    return "";
+  }
+  var id=getId();
+  var appUrl = id ? "pcmarket://listing/"+encodeURIComponent(id) : "pcmarket://";
+  var isAndroid=/Android/i.test(navigator.userAgent||"");
+  var openUrl = appUrl;
+  if(isAndroid){
+    openUrl = id
+      ? "intent://listing/"+encodeURIComponent(id)+"#Intent;scheme=pcmarket;package=site.pcmarket.app;S.browser_fallback_url="+encodeURIComponent("https://pcmarket.site/ilan/?id="+encodeURIComponent(id))+";end"
+      : "intent://#Intent;scheme=pcmarket;package=site.pcmarket.app;end";
+  }
+  window.PCMarketDeepLink={id:id, appUrl:appUrl, openUrl:openUrl, APK:APK, IPA:IPA};
+})();
+</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap nav">
+  <a class="brand" href="/" aria-label="PCMarket ana sayfa"><img class="brand-logo" src="/assets/logo-wordmark.png" alt="PCMarket" width="367" height="66"></a>
+  <nav class="nav-links" aria-label="Ana menü">
+    <a href="/#ozellikler">Özellikler</a>
+    <a href="/gizlilik/">Gizlilik</a>
+    <a href="/kullanim-kosullari/">Koşullar</a>
+    <a class="btn btn-primary btn-sm" href="https://github.com/Vincen7-exe/pcmarket-site/releases/download/v1.0.1/PCMarket-v1.0.1.apk" rel="noopener">APK İndir</a>
+  </nav>
+</div></header>
+<main class="dl-wrap">
+  <section class="dl-card" aria-labelledby="dl-title">
+    <img class="dl-icon" src="/assets/app-icon.png" alt="PCMarket uygulama simgesi" width="84" height="84">
+    <span class="dl-eyebrow">Paylaşılan ilan</span>
+    <h1 id="dl-title">PCMarket <em>İlanı</em></h1>
+    <p id="dl-text">Bu ilanı PCMarket uygulamasında açarak fotoğrafları, fiyatı ve satıcı bilgilerini görebilir, satıcıya mesaj gönderebilirsiniz.</p>
+    <div class="dl-id" id="dl-id" hidden></div>
+    <div class="dl-actions">
+      <a class="btn dl-open" id="dl-open" href="pcmarket://">Uygulamada Aç</a>
+    </div>
+    <div class="dl-sep">Uygulama yüklü değilse</div>
+    <div class="dl-row">
+      <a class="btn btn-ghost" href="https://github.com/Vincen7-exe/pcmarket-site/releases/download/v1.0.1/PCMarket-v1.0.1.apk" rel="noopener">Android APK İndir (v1.0.1)</a>
+      <a class="btn btn-ghost" href="https://github.com/Vincen7-exe/pcmarket-site/releases/download/v1.0.1/PCMarket-v1.0.1.ipa" rel="noopener">iOS IPA İndir (v1.0.1)</a>
+    </div>
+    <p class="dl-note">Uygulamayı yükledikten sonra bu bağlantıyı tekrar açın; ilan doğrudan uygulamada görüntülenir.</p>
+    <a class="dl-home" href="/">Ana sayfaya dön</a>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-grid">
+    <div><a class="brand" href="/"><img class="brand-logo" src="/assets/logo-wordmark.png" alt="PCMarket" width="367" height="66"></a>
+      <p style="margin:10px 0 0;max-width:38ch">Türkiye'nin bilgisayar ve donanım odaklı ikinci el pazaryeri.</p></div>
+    <div>
+      <ul class="footer-links">
+        <li><a href="/">Ana Sayfa</a></li>
+        <li><a href="/gizlilik/">Gizlilik Politikası ve KVKK</a></li>
+        <li><a href="/kvkk/">KVKK Aydınlatma Metni</a></li>
+        <li><a href="/kunye/">Künye ve İletişim</a></li>
+        <li><a href="/kullanim-kosullari/">Kullanım Koşulları</a></li>
+        <li><a href="/hesap-silme/">Hesap ve Veri Silme</a></li>
+        <li><a href="mailto:destek@pcmarket.site">destek@pcmarket.site</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="copy">© 2026 PCMarket · pcmarket.site · Google Play ve Android, Google LLC'nin ticari markalarıdır.</p>
+</div></footer>
+<script>
+(function(){
+  var d=window.PCMarketDeepLink; if(!d) return;
+  var open=document.getElementById("dl-open");
+  if(open){ open.href=d.openUrl; }
+  var idEl=document.getElementById("dl-id");
+  if(d.id && idEl){ idEl.textContent="İlan no: "+d.id; idEl.hidden=false; }
+  if(!d.id){
+    var t=document.getElementById("dl-title"); if(t){ t.innerHTML="PCMarket <em>Uygulaması</em>"; }
+    var p=document.getElementById("dl-text"); if(p){ p.textContent="İlan bağlantısında ilan numarası bulunamadı. PCMarket uygulamasını açabilir veya aşağıdan indirebilirsiniz."; }
+  }
+})();
+</script>
+</body>
+</html>
