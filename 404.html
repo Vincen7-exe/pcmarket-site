@@ -36,7 +36,7 @@
   document.title="PCMarket İlanı";
   
 (function(){
-  var APK="https://github.com/Vincen7-exe/pcmarket-site/releases/download/v1.0.1/PCMarket-v1.0.1.apk", IPA="https://github.com/Vincen7-exe/pcmarket-site/releases/download/v1.0.1/PCMarket-v1.0.1.ipa";
+  var APK="https://github.com/Vincen7-exe/pcmarket-site/releases/download/v1.0.3/PCMarket-v1.0.3.apk", IPA="https://github.com/Vincen7-exe/pcmarket-site/releases/download/v1.0.1/PCMarket-v1.0.1.ipa";
   function clean(v){ if(!v) return ""; v=String(v).trim(); return /^[A-Za-z0-9_-]{1,64}$/.test(v) ? v : ""; }
   function getId(){
     var q=new URLSearchParams(window.location.search);
@@ -84,7 +84,7 @@
   var main=document.getElementById("nf-main");
   if(!main) return;
   var tpl=document.createElement("div");
-  tpl.innerHTML="<main class=\"dl-wrap\">\n  <section class=\"dl-card\" aria-labelledby=\"dl-title\">\n    <img class=\"dl-icon\" src=\"/assets/app-icon.png\" alt=\"PCMarket uygulama simgesi\" width=\"84\" height=\"84\">\n    <span class=\"dl-eyebrow\">Paylaşılan ilan</span>\n    <h1 id=\"dl-title\">PCMarket <em>İlanı</em></h1>\n    <p id=\"dl-text\">Bu ilanı PCMarket uygulamasında açarak fotoğrafları, fiyatı ve satıcı bilgilerini görebilir, satıcıya mesaj gönderebilirsiniz.</p>\n    <div class=\"dl-id\" id=\"dl-id\" hidden></div>\n    <div class=\"dl-actions\">\n      <a class=\"btn dl-open\" id=\"dl-open\" href=\"pcmarket://\">Uygulamada Aç</a>\n    </div>\n    <div class=\"dl-sep\">Uygulama yüklü değilse</div>\n    <div class=\"dl-row\">\n      <a class=\"btn btn-ghost\" href=\"https://github.com/Vincen7-exe/pcmarket-site/releases/download/v1.0.1/PCMarket-v1.0.1.apk\" rel=\"noopener\">Android APK İndir (v1.0.1)</a>\n      <a class=\"btn btn-ghost\" href=\"https://github.com/Vincen7-exe/pcmarket-site/releases/download/v1.0.1/PCMarket-v1.0.1.ipa\" rel=\"noopener\">iOS IPA İndir (v1.0.1)</a>\n    </div>\n    <p class=\"dl-note\">Uygulamayı yükledikten sonra bu bağlantıyı tekrar açın; ilan doğrudan uygulamada görüntülenir.</p>\n    <a class=\"dl-home\" href=\"/\">Ana sayfaya dön</a>\n  </section>\n</main>";
+  tpl.innerHTML="<main class=\"dl-wrap\">\n  <section class=\"dl-card\" aria-labelledby=\"dl-title\">\n    <img class=\"dl-icon\" src=\"/assets/app-icon.png\" alt=\"PCMarket uygulama simgesi\" width=\"84\" height=\"84\">\n    <span class=\"dl-eyebrow\">Paylaşılan ilan</span>\n    <h1 id=\"dl-title\">PCMarket <em>İlanı</em></h1>\n    <p id=\"dl-text\">Bu ilanı PCMarket uygulamasında açarak fotoğrafları, fiyatı ve satıcı bilgilerini görebilir, satıcıya mesaj gönderebilirsiniz.</p>\n    <div class=\"dl-id\" id=\"dl-id\" hidden></div>\n    <div class=\"dl-actions\">\n      <a class=\"btn dl-open\" id=\"dl-open\" href=\"pcmarket://\">Uygulamada Aç</a>\n    </div>\n    <div class=\"dl-sep\">Uygulama yüklü değilse</div>\n    <div class=\"dl-row\">\n      <a class=\"btn btn-ghost\" href=\"https://github.com/Vincen7-exe/pcmarket-site/releases/download/v1.0.3/PCMarket-v1.0.3.apk\" rel=\"noopener\">Android APK İndir (v1.0.3)</a>\n      <a class=\"btn btn-ghost\" href=\"https://github.com/Vincen7-exe/pcmarket-site/releases/download/v1.0.1/PCMarket-v1.0.1.ipa\" rel=\"noopener\">iOS IPA İndir (v1.0.1)</a>\n    </div>\n    <p class=\"dl-note\">Uygulamayı yükledikten sonra bu bağlantıyı tekrar açın; ilan doğrudan uygulamada görüntülenir.</p>\n    <a class=\"dl-home\" href=\"/\">Ana sayfaya dön</a>\n  </section>\n</main>";
   var view=tpl.firstElementChild;
   main.parentNode.replaceChild(view, main);
   
