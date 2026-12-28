@@ -112,3 +112,28 @@ h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:0 0 10px;letter-spacing:-.3px}
   .nav-links a:not(.btn){display:none}
   .cta .btn{width:100%}
 }
+
+/* App screenshots */
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:4px;padding:4px 2px 14px;margin:0 -2px;-webkit-overflow-scrolling:touch}
+.shot{flex:0 0 min(74vw,280px);scroll-snap-align:center;margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px 10px 12px;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.shot-open{display:block;width:100%;padding:0;border:0;background:transparent;border-radius:12px;cursor:zoom-in;color:inherit}
+.shot-open:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.shot picture,.shot img{display:block;width:100%;height:auto}
+.shot img{border-radius:12px;background:#0a0d12}
+.shot figcaption{margin:10px 4px 0;text-align:center;color:var(--ink);font-weight:650;font-size:.95rem}
+.shots-hint{display:block;margin:4px 0 0;color:var(--muted);font-size:.88rem;text-align:center}
+.lightbox{width:min(520px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);padding:12px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lightbox::backdrop{background:rgba(6,9,13,.78)}
+.lightbox-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+.lightbox-caption{margin:0;font-weight:700}
+.lightbox-close{flex:none;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
+.lightbox-close:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.lightbox img{width:auto;max-width:100%;max-height:calc(100vh - 110px);margin:0 auto;border-radius:12px}
+@media (min-width:720px){
+  .shots{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;overflow:visible;padding:0;margin:0}
+  .shot{flex:none}
+  .shots-hint{display:none}
+}
+@media (min-width:960px){
+  .shots{grid-template-columns:repeat(3,1fr);gap:20px}
+}
