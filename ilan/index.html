@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>PCMarket İlanı</title>
-<meta name="description" content="Paylaşılan PCMarket ilanını uygulamada açın veya PCMarket uygulamasını indirin.">
+<meta name="description" content="Paylaşılan PCMarket ilanını uygulamada açın.">
 <meta name="theme-color" content="#0D1015">
 <meta property="og:title" content="PCMarket İlanı">
 <meta property="og:description" content="Bu ilanı PCMarket uygulamasında açın.">
@@ -37,7 +37,6 @@
 </style>
 <script>
 (function(){
-  var APK="https://github.com/Vincen7-exe/pcmarket-site/releases/download/v1.0.6/PCMarket-v1.0.6.apk", IPA="https://github.com/Vincen7-exe/pcmarket-site/releases/download/v1.0.1/PCMarket-v1.0.1.ipa";
   function clean(v){ if(!v) return ""; v=String(v).trim(); return /^[A-Za-z0-9_-]{1,64}$/.test(v) ? v : ""; }
   function getId(){
     var q=new URLSearchParams(window.location.search);
@@ -56,7 +55,7 @@
       ? "intent://listing/"+encodeURIComponent(id)+"#Intent;scheme=pcmarket;package=site.pcmarket.app;S.browser_fallback_url="+encodeURIComponent("https://pcmarket.site/ilan/?id="+encodeURIComponent(id))+";end"
       : "intent://#Intent;scheme=pcmarket;package=site.pcmarket.app;end";
   }
-  window.PCMarketDeepLink={id:id, appUrl:appUrl, openUrl:openUrl, APK:APK, IPA:IPA};
+  window.PCMarketDeepLink={id:id, appUrl:appUrl, openUrl:openUrl};
 })();
 </script>
 </head>
@@ -67,7 +66,7 @@
     <a href="/#ozellikler">Özellikler</a>
     <a href="/gizlilik/">Gizlilik</a>
     <a href="/kullanim-kosullari/">Koşullar</a>
-    <a class="btn btn-primary btn-sm" href="https://github.com/Vincen7-exe/pcmarket-site/releases/download/v1.0.6/PCMarket-v1.0.6.apk" rel="noopener">APK İndir</a>
+    <span class="btn btn-soon btn-sm" aria-disabled="true">Çok yakında</span>
   </nav>
 </div></header>
 <main class="dl-wrap">
@@ -82,10 +81,9 @@
     </div>
     <div class="dl-sep">Uygulama yüklü değilse</div>
     <div class="dl-row">
-      <a class="btn btn-ghost" href="https://github.com/Vincen7-exe/pcmarket-site/releases/download/v1.0.6/PCMarket-v1.0.6.apk" rel="noopener">Android APK İndir (v1.0.6)</a>
-      <a class="btn btn-ghost" href="https://github.com/Vincen7-exe/pcmarket-site/releases/download/v1.0.1/PCMarket-v1.0.1.ipa" rel="noopener">iOS IPA İndir (v1.0.1)</a>
+      <span class="btn btn-soon" aria-disabled="true">Çok yakında</span>
     </div>
-    <p class="dl-note">Uygulamayı yükledikten sonra bu bağlantıyı tekrar açın; ilan doğrudan uygulamada görüntülenir.</p>
+    <p class="dl-note">Uygulamamız çok yakında Google Play ve App Store'da!</p>
     <a class="dl-home" href="/">Ana sayfaya dön</a>
   </section>
 </main>
@@ -116,7 +114,7 @@
   if(d.id && idEl){ idEl.textContent="İlan no: "+d.id; idEl.hidden=false; }
   if(!d.id){
     var t=document.getElementById("dl-title"); if(t){ t.innerHTML="PCMarket <em>Uygulaması</em>"; }
-    var p=document.getElementById("dl-text"); if(p){ p.textContent="İlan bağlantısında ilan numarası bulunamadı. PCMarket uygulamasını açabilir veya aşağıdan indirebilirsiniz."; }
+    var p=document.getElementById("dl-text"); if(p){ p.textContent="İlan bağlantısında ilan numarası bulunamadı. PCMarket uygulamasını açabilir veya ana sayfaya dönebilirsiniz."; }
   }
 })();
 </script>
