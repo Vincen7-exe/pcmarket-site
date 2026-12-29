@@ -338,7 +338,9 @@
       var cpuPct = Math.max(12, Math.round((res.core.cpuEff / maxEff) * 100));
       var gpuPct = Math.max(12, Math.round((res.core.gpuEff / maxEff) * 100));
       elCpuBar.style.width = cpuPct + "%";
+      elCpuBar.style.backgroundColor = "var(--navy)";
       elGpuBar.style.width = gpuPct + "%";
+      elGpuBar.style.backgroundColor = "var(--amber-fill)";
       elCpuBar.className = "bn-bar-fill" + (res.core.limitingSide === "İşlemci" ? " is-limit" : "");
       elGpuBar.className = "bn-bar-fill" + (res.core.limitingSide === "Ekran kartı" ? " is-limit" : "");
 
