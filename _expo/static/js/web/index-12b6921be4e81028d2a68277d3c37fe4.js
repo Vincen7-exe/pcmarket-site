@@ -1,0 +1,1 @@
+__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return c}});var t=r(d[0]),n=r(d[1]);function c(){const{id:c}=(0,t.useLocalSearchParams)();return c?(0,n.jsx)(t.Redirect,{href:{pathname:"/ilan/[id]",params:{id:c}}}):(0,n.jsx)(t.Redirect,{href:"/"})}},816,[837,6]);

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>PCMarket</title>
+    <meta
+      name="description"
+      content="İkinci el bilgisayar ve donanım pazaryeri. İlan ver, teklif al, mesajlaş; darboğaz, güç kaynağı ve uyumluluk araçlarını kullan."
+    />
+    <meta name="theme-color" content="#F8FAFC" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/assets/favicon.png" />
+    <script>
+      // Address fixes that have to happen before the router reads the URL.
+      (function () {
+        // The legal pages link to /index.html and /index.html#darbogaz.
+        var path = location.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+        var hash = location.hash;
+        if (path === "/" && hash === "#darbogaz") {
+          path = "/bottleneck";
+          hash = "";
+        }
+        // Sign-ups from the mobile app are confirmed on the Site URL: /?code=...
+        if (path === "/" && /[?&#](code|error|error_code)=/.test(location.search + hash)) {
+          path = "/auth/callback";
+        }
+        if (path !== location.pathname) history.replaceState(null, "", path + location.search + hash);
+      })();
+    </script>
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+        background: #f8fafc;
+      }
+      @media (prefers-color-scheme: dark) {
+        html,
+        body {
+          background: #0f172a;
+        }
+      }
+      body {
+        overflow: hidden;
+        margin: 0;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+      @supports (height: 100dvh) {
+        #root {
+          height: 100dvh;
+          flex: none;
+          flex-direction: column;
+        }
+      }
+      input,
+      textarea {
+        min-width: 0;
+      }
+      :focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+      }
+      input:focus-visible,
+      textarea:focus-visible {
+        outline-offset: -1px;
+      }
+      ::placeholder {
+        opacity: 0.75;
+      }
+      noscript {
+        display: block;
+        padding: 32px 20px;
+        font: 16px/1.6 system-ui, sans-serif;
+      }
+    </style>
+  <link rel="icon" href="/_expo/favicon.ico"/></head>
+  <body>
+    <noscript>
+      PCMarket'i kullanmak için tarayıcında JavaScript'i açman gerekiyor.
+      <a href="/gizlilik/">Gizlilik Politikası</a> · <a href="/kvkk/">KVKK</a> ·
+      <a href="/hesap-silme/">Hesap silme</a>
+    </noscript>
+    <div id="root"></div>
+  <script src="/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/_expo/static/js/web/__common-dd888029095de28bcf95f8a79db9b19a.js" defer></script><script src="/_expo/static/js/web/entry-89177a2dad19fb6588d11e25c9f13c4b.js" defer></script>
+</body>
+</html>
