@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>PCMarket</title>
+    <meta
+      name="description"
+      content="İkinci el bilgisayar ve donanım pazaryeri. İlan ver, teklif al, mesajlaş; darboğaz, güç kaynağı ve uyumluluk araçlarını kullan."
+    />
+    <meta name="theme-color" content="#F8FAFC" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/archivo-text.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/archivo-expanded.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Address fixes that have to happen before the router reads the URL.
+      (function () {
+        // The legal pages link to /index.html and /index.html#darbogaz.
+        var path = location.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+        var hash = location.hash;
+        if (path === "/" && hash === "#darbogaz") {
+          path = "/bottleneck";
+          hash = "";
+        }
+        // Sign-ups from the mobile app are confirmed on the Site URL: /?code=...
+        if (path === "/" && /[?&#](code|error|error_code)=/.test(location.search + hash)) {
+          path = "/auth/callback";
+        }
+        if (path !== location.pathname) history.replaceState(null, "", path + location.search + hash);
+      })();
+    </script>
+    <style id="pcmarket-fonts">
+      /* Names are used by src/theme.ts and src/lib/webFont.ts. Licences: /fonts/OFL.txt */
+      @font-face {
+        font-family: "PCMarket Text";
+        src: url("/fonts/archivo-text.woff2") format("woff2");
+        font-weight: 400 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "PCMarket Display";
+        src: url("/fonts/archivo-expanded.woff2") format("woff2");
+        font-weight: 400 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "PCMarket Mono";
+        src: url("/fonts/pcmarket-mono.woff2") format("woff2");
+        font-weight: 400 900;
+        font-display: swap;
+      }
+    </style>
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+        background: #f8fafc;
+      }
+      @media (prefers-color-scheme: dark) {
+        html,
+        body {
+          background: #0f172a;
+        }
+      }
+      body {
+        overflow: hidden;
+        margin: 0;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+      @supports (height: 100dvh) {
+        #root {
+          height: 100dvh;
+          flex: none;
+          flex-direction: column;
+        }
+      }
+      input,
+      textarea {
+        min-width: 0;
+      }
+      :focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+      }
+      input:focus-visible,
+      textarea:focus-visible {
+        outline-offset: -1px;
+      }
+      /* Set through HOVER_OUTLINE in src/lib/webLayout.ts. */
+      @media (hover: hover) {
+        [data-hover="outline"]:hover {
+          box-shadow: inset 0 0 0 1px #3b82f6;
+          z-index: 1;
+        }
+        [data-hover="underline"]:hover {
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+      }
+      ::placeholder {
+        opacity: 0.75;
+      }
+      noscript {
+        display: block;
+        padding: 32px 20px;
+        font: 16px/1.6 "PCMarket Text", system-ui, sans-serif;
+      }
+    </style>
+  <link rel="icon" href="/_expo/favicon-d38f81ad.ico"/></head>
+  <body>
+    <noscript>
+      PCMarket'i kullanmak için tarayıcında JavaScript'i açman gerekiyor.
+      <a href="/gizlilik/">Gizlilik Politikası</a> · <a href="/kvkk/">KVKK</a> ·
+      <a href="/hesap-silme/">Hesap silme</a>
+    </noscript>
+    <div id="root"></div>
+  <script src="/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/_expo/static/js/web/__common-551b2ef3d41dfc3240850c0c5ad3ad2d.js" defer></script><script src="/_expo/static/js/web/entry-b95e9a50f5562aef72de7c0faa8d815f.js" defer></script>
+</body>
+</html>
